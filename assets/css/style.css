@@ -1,0 +1,713 @@
+/* ===================================
+   Luxury Motors - Custom CSS (Bugatti-Inspired Hypercar Theme)
+   =================================== */
+
+/* Root Variables - Hypercar Monochromatic & Blue Palette */
+:root {
+    --bugatti-blue: #005bbb;
+    --bugatti-dark-blue: #003b7a;
+    --bugatti-silver: #d1d5db;
+    --dark-bg: #030303;
+    --dark-grey: #0a0a0a;
+    --light-grey: #f0f0f0;
+    --text-dark: #111111;
+    --text-light: #777777;
+    --pure-black: #000000;
+    --pure-white: #ffffff;
+    --transition-curve: cubic-bezier(0.16, 1, 0.3, 1);
+    --animation-speed: 0.8s;
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--pure-white);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Global Button Luxury Styling */
+.btn {
+    border-radius: 50px !important;
+    transition: all var(--animation-speed) var(--transition-curve);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navbar Styles */
+.navbar-premium {
+    padding: 2rem 0;
+    background: transparent;
+    transition: all var(--animation-speed) var(--transition-curve);
+    border-bottom: 1px solid transparent;
+}
+.navbar-premium.scrolled {
+    padding: 1rem 0;
+    backdrop-filter: blur(20px);
+    background: rgba(0, 0, 0, 0.9);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.bg-gradient-dark {
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.navbar-brand {
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    transition: all var(--animation-speed) var(--transition-curve);
+}
+
+.navbar-brand:hover {
+    transform: scale(1.02);
+}
+
+.brand-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 5px;
+    opacity: 0.8;
+    color: var(--bugatti-silver);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255,255,255,0.7);
+    padding: 0.6rem 1.8rem;
+    transition: all var(--animation-speed) var(--transition-curve);
+    position: relative;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: var(--pure-white);
+}
+
+.navbar-dark .navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--bugatti-blue);
+    transition: all var(--animation-speed) var(--transition-curve);
+    transform: translateX(-50%);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover::after,
+.navbar-dark .navbar-nav .nav-link.active::after {
+    width: 100%;
+}
+
+/* Auth Buttons in Navbar */
+.btn-login, .btn-register {
+    border: none;
+    background: transparent;
+    padding: 0.6rem 1.2rem !important;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.4s var(--transition-curve);
+    color: var(--pure-white) !important;
+    position: relative;
+}
+
+.btn-login::after, .btn-register::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    width: 0; height: 1px;
+    background: var(--pure-white);
+    transition: all 0.4s var(--transition-curve);
+    transform: translateX(-50%);
+}
+
+.btn-login:hover::after, .btn-register:hover::after {
+    width: 80%;
+}
+
+.btn-login:hover, .btn-register:hover {
+    background: transparent;
+    color: var(--pure-white) !important;
+}
+
+.user-menu {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0;
+}
+
+.dropdown-menu {
+    border: none;
+    background: var(--dark-grey);
+    border-radius: 0;
+    padding: 0;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    margin-top: 1.5rem;
+}
+
+.dropdown-item {
+    padding: 1.2rem 2rem;
+    color: var(--bugatti-silver);
+    transition: all 0.4s var(--transition-curve);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.dropdown-item:hover {
+    background: var(--bugatti-blue);
+    color: var(--pure-white) !important;
+    padding-left: 2.5rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--pure-black);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Cinematic Zoom Effect with Parallax */
+.hero-bg-img {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('../images/hero-bg.png');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    animation: slowZoom 25s linear infinite alternate;
+    opacity: 0.6;
+}
+
+@keyframes slowZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,1) 0%, transparent 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 100px;
+}
+
+.hero-section h1 {
+    font-size: 5.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    letter-spacing: 5px;
+    line-height: 1.1;
+}
+
+.hero-section .tagline {
+    font-size: 1.2rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--bugatti-silver);
+}
+
+/* Modern Minimalist Buttons */
+.btn-primary-custom {
+    background: var(--pure-black);
+    color: var(--pure-white) !important;
+    border: 1px solid var(--pure-black);
+    padding: 16px 45px;
+    border-radius: 50px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.6s var(--transition-curve);
+    z-index: 1;
+    display: inline-block;
+}
+
+.btn-primary-custom::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 100%;
+    background: var(--bugatti-blue);
+    z-index: -1;
+    transition: all 0.6s var(--transition-curve);
+}
+
+.btn-primary-custom:hover::before {
+    width: 100%;
+}
+
+.btn-primary-custom:hover {
+    color: var(--pure-white) !important;
+    border-color: var(--bugatti-blue);
+    box-shadow: 0 10px 30px rgba(0, 91, 187, 0.4);
+}
+
+.btn-outline-custom {
+    background: transparent;
+    color: var(--pure-white) !important;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 16px 45px;
+    border-radius: 50px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.6s var(--transition-curve);
+    z-index: 1;
+    display: inline-block;
+}
+
+.btn-outline-custom::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 100%;
+    background: var(--pure-white);
+    z-index: -1;
+    transition: all 0.6s var(--transition-curve);
+}
+
+.btn-outline-custom:hover::before {
+    width: 100%;
+}
+
+.btn-outline-custom:hover {
+    color: var(--pure-black) !important;
+    border-color: var(--pure-white);
+}
+
+/* Section Styles */
+.section-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+    letter-spacing: 2px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--bugatti-blue);
+}
+
+.section-subtitle {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Car Cards */
+.car-card {
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--pure-white);
+    transition: all var(--animation-speed) var(--transition-curve);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    height: 100%;
+    position: relative;
+}
+
+.car-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+.car-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    transition: all 1s var(--transition-curve);
+    filter: brightness(0.8) contrast(1.2) grayscale(60%);
+}
+
+.car-card:hover img {
+    transform: scale(1.1);
+    filter: brightness(1) contrast(1.1) grayscale(0%);
+}
+
+.car-card .card-body {
+    padding: 2.5rem;
+    background: var(--pure-white);
+    position: relative;
+    z-index: 2;
+    border-top: 3px solid transparent;
+    transition: border-color 0.4s ease;
+}
+
+.car-card:hover .card-body {
+    border-top-color: var(--bugatti-blue);
+}
+
+.car-card .card-title {
+    font-size: 1.8rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.car-card .price {
+    color: var(--bugatti-blue);
+    font-size: 1.3rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.car-card .badge {
+    padding: 0.5rem 1.2rem;
+    border-radius: 0;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-right: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.badge-fuel {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--text-light);
+}
+
+.badge-body {
+    background-color: var(--pure-black);
+    color: var(--pure-white);
+}
+
+/* Feature Image Blocks (Replaces Info Cards) */
+.feature-block {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 0;
+    margin-bottom: 1.5rem;
+}
+
+.feature-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 1.5s var(--transition-curve);
+}
+
+.feature-block:hover img {
+    transform: scale(1.1);
+}
+
+.feature-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem;
+    transition: all var(--animation-speed) var(--transition-curve);
+}
+
+.feature-block:hover .feature-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,91,187,0.4) 100%);
+}
+
+.feature-overlay .icon {
+    font-size: 2.5rem;
+    color: var(--bugatti-blue);
+    margin-bottom: 1rem;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all var(--animation-speed) var(--transition-curve);
+}
+
+.feature-block:hover .feature-overlay .icon {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.feature-overlay h4 {
+    color: var(--pure-white);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 3px;
+    transform: translateY(20px);
+    transition: all var(--animation-speed) var(--transition-curve) 0.1s;
+}
+
+.feature-block:hover .feature-overlay h4 {
+    transform: translateY(0);
+}
+
+.feature-overlay p {
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    font-size: 1rem;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all var(--animation-speed) var(--transition-curve) 0.2s;
+}
+
+.feature-block:hover .feature-overlay p {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Auth Cards */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dark-bg);
+    padding: 6rem 0;
+}
+
+.auth-card {
+    background: var(--pure-white);
+    border-radius: 0;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+    max-width: 500px;
+    width: 100%;
+}
+
+.auth-header {
+    background: var(--pure-black);
+    color: var(--pure-white);
+    padding: 3.5rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid var(--bugatti-blue);
+}
+
+.auth-header h2 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.auth-body {
+    padding: 3rem 2.5rem;
+}
+
+/* Dealer Card */
+.dealer-card {
+    border-left: 4px solid var(--bugatti-blue);
+    background: var(--light-grey);
+    border-radius: 0;
+    transition: all var(--animation-speed) var(--transition-curve);
+    padding: 2rem;
+}
+
+.dealer-card:hover {
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    background: var(--pure-white);
+    transform: translateX(10px);
+}
+
+/* Footer Styles */
+.footer-premium {
+    background: var(--pure-black);
+    color: #666;
+    position: relative;
+    padding-top: 6rem;
+}
+
+.footer-brand i {
+    vertical-align: middle;
+}
+
+.text-light-gray {
+    color: #555;
+}
+
+.bg-dark-secondary {
+    background-color: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #888 !important;
+}
+
+.footer-links li {
+    margin-bottom: 1.2rem;
+}
+
+.footer-links a {
+    color: #666;
+    text-decoration: none;
+    transition: all 0.4s var(--transition-curve);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.footer-links a:hover {
+    color: var(--pure-white);
+    padding-left: 15px;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #666;
+    text-decoration: none;
+    transition: all 0.4s var(--transition-curve);
+    font-size: 1.2rem;
+}
+
+.social-icon:hover {
+    background: transparent;
+    color: var(--pure-white);
+    transform: translateY(-5px);
+    box-shadow: none;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    background: var(--pure-black);
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-link {
+    color: #555;
+    text-decoration: none;
+    transition: all 0.4s var(--transition-curve);
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.footer-link:hover {
+    color: var(--pure-white);
+}
+
+/* Scroll to Top Button */
+.scroll-to-top {
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    width: 60px;
+    height: 60px;
+    background: var(--pure-black);
+    color: var(--pure-white);
+    border: 1px solid var(--pure-white);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--animation-speed) var(--transition-curve);
+    z-index: 1000;
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-to-top:hover {
+    background: var(--pure-white);
+    color: var(--pure-black);
+    transform: translateY(-10px);
+}
+
+/* Utility Classes */
+.text-luxury-gold {
+    color: var(--bugatti-blue) !important;
+}
+.bg-luxury-gold {
+    background-color: var(--bugatti-blue) !important;
+}
+.bg-light-grey {
+    background-color: var(--light-grey) !important;
+}
+.bg-dark {
+    background-color: var(--dark-grey) !important;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+    .hero-section h1 {
+        font-size: 3.5rem;
+    }
+}
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.8rem;
+    }
+    .section-title {
+        font-size: 2.5rem;
+    }
+}
